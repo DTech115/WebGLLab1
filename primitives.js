@@ -8,10 +8,10 @@ var numVertices  = 32;
 
 var pointsArray = [
 
-        vec4(1, 1, 1, 1),
-        vec4(1, 2, 1, 1),
-        vec4(2, 1, 1, 1),
-        vec4(2, 2, 1, 1),
+        vec4(1, 1, 1, 1), // bottom left
+        vec4(1, 6, 1, 1), // top left
+        vec4(5, 1, 1, 1), // bottom right
+        vec4(5, 6, 1, 1), // top right
 
         // vec4( 1  , 1,  0.5, 1.0 ), //0 Triangle Strip
         // vec4( 1  , 2,  0.5, 1.0 ), //1
@@ -55,10 +55,10 @@ var pointsArray = [
 
 var colorsArray = [
 
-        vec4( 0, 0, 0, 1),
-        vec4( 0, 0, 0, 1),
-        vec4( 0, 0, 0, 1),
-        vec4( 0, 0, 0, 1),
+        vec4( 0.784, 0.667, 0.588 ),
+        vec4( 0.902, 0.784, 0.71 ),
+        vec4( 0.784, 0.667, 0.588 ),
+        vec4( 0.902, 0.784, 0.71 ),
 
 
         // vec4( 0.0, 0.0, 0.0, 1.0 ),  // black
