@@ -15,9 +15,22 @@ var pointsArray = [
         vec4(5, 6, 1, 1), // top right
 
         // house roof triangle
-        vec4(0.5, 6, 1, 1),
-        vec4(3, 9.5, 1, 1),
-        vec4(5.5, 6, 1, 1),
+        vec4(0.5, 6, 1, 1), // left point
+        vec4(3, 9.5, 1, 1), // middle top
+        vec4(5.5, 6, 1, 1), // right point
+
+        // chimney square
+        vec4(4, 8.1, 1, 1),
+        vec4(4, 9, 1, 1),
+        vec4(4.5, 7.4, 1, 1),
+        vec4(4.5, 9, 1, 1),
+
+        // background grass
+        vec4(0, 0, 1, 1),
+        vec4(0, 5.5, 1, 1),
+        vec4(9, 0, 1, 1),
+        vec4(9, 5.5, 1, 1),
+
 
         // vec4( 1  , 1,  0.5, 1.0 ), //0 Triangle Strip
         // vec4( 1  , 2,  0.5, 1.0 ), //1
@@ -61,14 +74,26 @@ var pointsArray = [
 
 var colorsArray = [
 
-        vec4( 0.784, 0.667, 0.588 ),
-        vec4( 0.902, 0.784, 0.71 ),
+        vec4( 0.784, 0.667, 0.588 ), // dark tan
+        vec4( 0.902, 0.784, 0.71 ), // light tan
         vec4( 0.784, 0.667, 0.588 ),
         vec4( 0.902, 0.784, 0.71 ),
 
         vec4( 0.902, 0.784, 0.71 ),
-        vec4( 0.471, 0.365, 0.294 ),
+        vec4( 0.471, 0.365, 0.294 ), // brown
         vec4( 0.902, 0.784, 0.71 ),
+
+        vec4( 0.471, 0.365, 0.294 ),
+        vec4( 0.471, 0.365, 0.294 ),
+        vec4( 0.784, 0.667, 0.588 ),
+        vec4( 0.471, 0.365, 0.294 ),
+
+        vec4( 0.396, 0.588, 0.2 ),
+        vec4( 0.396, 0.588, 0.2 ),
+        vec4( 0.396, 0.588, 0.2 ),
+        vec4( 0.396, 0.588, 0.2 ),
+
+
         
 
 
@@ -197,6 +222,9 @@ var render = function() {
 
         gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
         gl.drawArrays( gl.TRIANGLES, 4, 3);
+        gl.drawArrays( gl.TRIANGLE_STRIP, 7, 4);
+        gl.drawArrays( gl.TRIANGLE_STRIP, 11, 4);
+
 
         // gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
         // gl.drawArrays( gl.TRIANGLE_FAN, 4, 7 );	
