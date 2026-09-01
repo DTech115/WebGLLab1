@@ -8,10 +8,16 @@ var numVertices  = 32;
 
 var pointsArray = [
 
+        // house base square
         vec4(1, 1, 1, 1), // bottom left
         vec4(1, 6, 1, 1), // top left
         vec4(5, 1, 1, 1), // bottom right
         vec4(5, 6, 1, 1), // top right
+
+        // house roof triangle
+        vec4(0.5, 6, 1, 1),
+        vec4(3, 9.5, 1, 1),
+        vec4(5.5, 6, 1, 1),
 
         // vec4( 1  , 1,  0.5, 1.0 ), //0 Triangle Strip
         // vec4( 1  , 2,  0.5, 1.0 ), //1
@@ -59,6 +65,11 @@ var colorsArray = [
         vec4( 0.902, 0.784, 0.71 ),
         vec4( 0.784, 0.667, 0.588 ),
         vec4( 0.902, 0.784, 0.71 ),
+
+        vec4( 0.902, 0.784, 0.71 ),
+        vec4( 0.471, 0.365, 0.294 ),
+        vec4( 0.902, 0.784, 0.71 ),
+        
 
 
         // vec4( 0.0, 0.0, 0.0, 1.0 ),  // black
@@ -183,12 +194,16 @@ var render = function() {
         gl.uniformMatrix4fv( modelViewMatrixLoc, false, flatten(modelViewMatrix) );
         gl.uniformMatrix4fv( projectionMatrixLoc, false, flatten(projectionMatrix) );
             
+
         gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
-        gl.drawArrays( gl.TRIANGLE_FAN, 4, 7 );	
-        gl.drawArrays( gl.TRIANGLES, 11, 6 );
-        gl.drawArrays( gl.POINTS, 17, 3 );					
-        gl.drawArrays( gl.LINES, 20, 4 ); 
-        gl.drawArrays( gl.LINE_STRIP, 24, 3 ); 		
-        gl.drawArrays( gl.LINE_LOOP, 27, 5 ); 			
+        gl.drawArrays( gl.TRIANGLES, 4, 3);
+
+        // gl.drawArrays( gl.TRIANGLE_STRIP, 0, 4 );
+        // gl.drawArrays( gl.TRIANGLE_FAN, 4, 7 );	
+        // gl.drawArrays( gl.TRIANGLES, 11, 6 );
+        // gl.drawArrays( gl.POINTS, 17, 3 );					
+        // gl.drawArrays( gl.LINES, 20, 4 ); 
+        // gl.drawArrays( gl.LINE_STRIP, 24, 3 ); 		
+        // gl.drawArrays( gl.LINE_LOOP, 27, 5 ); 			
 		requestAnimFrame(render);
     }
